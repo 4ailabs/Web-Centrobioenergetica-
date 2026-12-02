@@ -11,7 +11,7 @@ import './cognicion-diversa-2026.css';
 
 // Vista del curso Cognición Diversa 2026 en el portal. Reproduce la página de
 // jornada de Framer y agrega, bajo cada sesión, su grabación. Las grabaciones
-// llegan solas desde api/seminario-grabaciones; cada una se reproduce con un
+// llegan solas desde api/stream-token?lista=cd2026; cada una se reproduce con un
 // permiso firmado de api/stream-token, como el resto de los cursos.
 
 interface Parte {
@@ -196,7 +196,7 @@ const CognicionDiversa2026: React.FC<{ hasAccess: boolean; isAdmin: boolean }> =
   const hoy = horaLocal(new Date().toISOString()).fecha;
 
   const cargar = useCallback(() => {
-    fetch(`${API_BASE}/api/seminario-grabaciones`, { headers: authHeaders() })
+    fetch(`${API_BASE}/api/stream-token?lista=cd2026`, { headers: authHeaders() })
       .then(async (r) => {
         if (!r.ok) throw new Error((await r.json().catch(() => null))?.error ?? `HTTP ${r.status}`);
         return r.json() as Promise<Respuesta>;

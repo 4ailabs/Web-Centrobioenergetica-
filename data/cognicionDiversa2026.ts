@@ -5,7 +5,7 @@
 // publicado (temario/programa-publicable.md en el repositorio del seminario).
 //
 // Las grabaciones no se registran a mano: cada transmisión de OBS a la entrada en
-// directo de Cloudflare crea un video, y api/seminario-grabaciones.ts lo asigna a
+// directo de Cloudflare crea un video, y lib/seminario-cd2026.ts lo asigna a
 // su sesión por la hora en que empezó (ubicarGrabacion).
 
 export const CD2026_COURSE_ID = 112;

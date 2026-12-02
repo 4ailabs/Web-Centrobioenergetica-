@@ -5,6 +5,7 @@ import { getJwtSecret } from '../lib/jwt.js';
 import { applyCors } from '../lib/cors.js';
 import { MOCK_DATA } from '../data/mockData.js';
 import { CD2026_COURSE_ID, CD2026_LIVE_INPUT_UID } from '../data/cognicionDiversa2026.js';
+import { listarGrabacionesCD2026 } from '../lib/seminario-cd2026.js';
 
 // Localiza a qué curso pertenece un video de Cloudflare Stream.
 function findCourseIdByStreamUid(uid: string): number | null {
@@ -26,9 +27,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
 
+  // ?lista=cd2026 devuelve las grabaciones de Cognición Diversa 2026 por sesión
+  // (vive aquí y no en su propio archivo por el límite de 12 funciones de Vercel).
+  const lista = req.query.lista === 'cd2026';
   const uidParam = req.query.uid;
   const uid = Array.isArray(uidParam) ? uidParam[0] : uidParam;
-  if (!uid || !/^[a-f0-9]{32}$/.test(uid)) {
+  if (!lista && (!uid || !/^[a-f0-9]{32}$/.test(uid))) {
     return res.status(400).json({ error: 'Video inválido' });
   }
 
@@ -53,10 +57,30 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return res.status(500).json({ error: 'Servicio de video no configurado' });
     }
 
+    if (lista) {
+      if (!user.isAdmin && !user.premiumUnlocked) {
+        const inscrito = await prisma.progress.findFirst({
+          where: { userId: user.id, courseId: CD2026_COURSE_ID },
+          select: { id: true },
+        });
+        if (!inscrito) return res.status(403).json({ error: 'No tienes acceso a este curso' });
+      }
+      try {
+        const datos = await listarGrabacionesCD2026(accountId, apiToken);
+        res.setHeader('Cache-Control', 'private, no-store');
+        // Las transmisiones fuera de las fechas del seminario son pruebas del
+        // montaje: solo las ve el administrador.
+        return res.json({ enVivo: datos.enVivo, sesiones: datos.sesiones, ...(user.isAdmin ? { otras: datos.otras.slice(0, 10) } : {}) });
+      } catch (e) {
+        console.error('Error al listar grabaciones de Cognición Diversa 2026:', e);
+        return res.status(502).json({ error: 'No se pudieron leer las grabaciones' });
+      }
+    }
+
     // Los videos de los cursos están en el catálogo. Las grabaciones de
     // Cognición Diversa 2026 no: nacen de la entrada en directo, así que se
     // reconocen preguntándole a Cloudflare de qué entrada viene el video.
-    let courseId = findCourseIdByStreamUid(uid);
+    let courseId = findCourseIdByStreamUid(uid!);
     if (courseId === null) {
       const vResp = await fetch(
         `https://api.cloudflare.com/client/v4/accounts/${accountId}/stream/${uid}`,
