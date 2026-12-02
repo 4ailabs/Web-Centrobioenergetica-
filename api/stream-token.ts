@@ -4,6 +4,7 @@ import { prisma } from '../lib/prisma.js';
 import { getJwtSecret } from '../lib/jwt.js';
 import { applyCors } from '../lib/cors.js';
 import { MOCK_DATA } from '../data/mockData.js';
+import { CD2026_COURSE_ID, CD2026_LIVE_INPUT_UID } from '../data/cognicionDiversa2026.js';
 
 // Localiza a qué curso pertenece un video de Cloudflare Stream.
 function findCourseIdByStreamUid(uid: string): number | null {
@@ -45,7 +46,25 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return res.status(403).json({ error: 'Usuario no autorizado' });
     }
 
-    const courseId = findCourseIdByStreamUid(uid);
+    const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
+    const apiToken = process.env.CLOUDFLARE_API_TOKEN;
+    if (!accountId || !apiToken) {
+      console.error('Faltan CLOUDFLARE_ACCOUNT_ID o CLOUDFLARE_API_TOKEN en el entorno');
+      return res.status(500).json({ error: 'Servicio de video no configurado' });
+    }
+
+    // Los videos de los cursos están en el catálogo. Las grabaciones de
+    // Cognición Diversa 2026 no: nacen de la entrada en directo, así que se
+    // reconocen preguntándole a Cloudflare de qué entrada viene el video.
+    let courseId = findCourseIdByStreamUid(uid);
+    if (courseId === null) {
+      const vResp = await fetch(
+        `https://api.cloudflare.com/client/v4/accounts/${accountId}/stream/${uid}`,
+        { headers: { Authorization: `Bearer ${apiToken}` } },
+      );
+      const vData = (await vResp.json().catch(() => null)) as { result?: { liveInput?: string } } | null;
+      if (vResp.ok && vData?.result?.liveInput === CD2026_LIVE_INPUT_UID) courseId = CD2026_COURSE_ID;
+    }
     if (courseId === null) {
       return res.status(404).json({ error: 'Video no encontrado' });
     }
@@ -58,13 +77,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       if (!enrollment) {
         return res.status(403).json({ error: 'No tienes acceso a este curso' });
       }
-    }
-
-    const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
-    const apiToken = process.env.CLOUDFLARE_API_TOKEN;
-    if (!accountId || !apiToken) {
-      console.error('Faltan CLOUDFLARE_ACCOUNT_ID o CLOUDFLARE_API_TOKEN en el entorno');
-      return res.status(500).json({ error: 'Servicio de video no configurado' });
     }
 
     const cfResp = await fetch(

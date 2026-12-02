@@ -16,7 +16,7 @@ import Search from './pages/Search';
 // en lugar de incluirse todas en el bundle inicial.
 const AllCourses = lazy(() => import('./pages/AllCourses'));
 const Descubrir = lazy(() => import('./pages/Descubrir'));
-const CourseDetail = lazy(() => import('./pages/CourseDetail'));
+const CourseRoute = lazy(() => import('./pages/CourseRoute'));
 const ClinicalServices = lazy(() => import('./pages/ClinicalServices'));
 const Login = lazy(() => import('./pages/Login'));
 const Register = lazy(() => import('./pages/Register'));
@@ -136,7 +136,7 @@ const AppContent: React.FC = () => {
                 <Route path="/test-vinculo-animal" element={<TestVinculoAnimal />} />
                 <Route path="/course/:courseId" element={
                   <ProtectedRoute>
-                    <CourseDetail />
+                    <CourseRoute />
                   </ProtectedRoute>
                 } />
                 <Route path="/login" element={<Login />} />

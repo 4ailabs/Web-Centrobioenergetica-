@@ -1,0 +1,145 @@
+/* Cognición Diversa 2026 — vista de sesiones en el portal.
+   Copia la página de jornada de Framer (proyecto Instituto, plantilla «Jornada»):
+   paleta «Piedra y ámbar» con los valores de los tokens Colors/CD/* y las tres
+   familias IBM Plex. Ámbar (cierre) y teal (apertura) son semánticos: el teal
+   solo marca lo que se abre — aquí, el botón de reproducir y la señal en vivo,
+   igual que en el componente VideoSesion de Framer. */
+
+.cd26 {
+  --papel: #E7EBEA;
+  --tinta: #16201F;
+  --tinta-2: #38443F;
+  --grafito: #525D5B;
+  --filete: #CBD2CF;
+  --cierre: #975233;
+  --apertura: #1A8E80;
+  --prof: #061C1D;
+  --sobre-prof: #E6EEEB;
+  --sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --serif: 'IBM Plex Serif', Georgia, serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--sans);
+  min-height: 100%;
+}
+.dark .cd26 {
+  --papel: #0E1114;
+  --tinta: #E7EAE5;
+  --tinta-2: #B4BCC2;
+  --grafito: #858E96;
+  --filete: #2B3238;
+  --cierre: #CD7A56;
+  --apertura: #4DBEB1;
+}
+
+.cd26-marco { max-width: 1080px; margin: 0 auto; padding: 0 40px; }
+@media (max-width: 720px) { .cd26-marco { padding: 0 24px; } }
+
+.cd26-mono {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--grafito);
+}
+
+.cd26-filete { height: 1px; background: var(--filete); }
+a.cd26-mono { text-decoration: none; }
+a.cd26-mono:hover { color: var(--tinta); }
+.cd26-filete-tinta { height: 1px; background: var(--tinta); }
+
+/* Cabecera */
+.cd26-cabecera { display: flex; justify-content: space-between; gap: 24px; padding: 28px 0; }
+@media (max-width: 720px) { .cd26-cabecera > :last-child { display: none; } }
+
+/* Índice de jornadas */
+.cd26-indice { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 720px) { .cd26-indice { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.cd26-jornada-btn {
+  display: flex; gap: 14px; align-items: flex-start; text-align: left;
+  padding: 22px 16px 22px 0; border: 0; border-top: 1px solid var(--filete); border-radius: 0;
+  background: none; cursor: pointer; color: var(--tinta-2); font: inherit;
+}
+.cd26-jornada-btn[aria-current='true'] { border-top-color: var(--tinta); color: var(--tinta); }
+.cd26-jornada-btn:hover { color: var(--tinta); }
+.cd26-jornada-nombre { font-size: 14px; line-height: 1.35; }
+.cd26-cono { flex-shrink: 0; color: var(--tinta); }
+
+/* Título de la jornada */
+.cd26-titulo { display: flex; gap: 72px; align-items: center; padding: 72px 0 80px; }
+.cd26-titulo-textos { flex: 1; display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.cd26-h1 {
+  font-family: var(--serif); font-weight: 400; color: var(--tinta);
+  font-size: clamp(44px, 6vw, 84px); line-height: 1.02; letter-spacing: -0.02em; margin: 0;
+}
+.cd26-rotulo { font-family: var(--serif); font-style: italic; font-size: clamp(22px, 2.4vw, 30px); color: var(--tinta-2); margin: 0; }
+@media (max-width: 720px) {
+  .cd26-titulo { padding: 48px 0 56px; }
+  .cd26-titulo .cd26-cono { display: none; }
+}
+
+/* Sesiones */
+.cd26-sesion { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 72px; padding: 64px 0; }
+@media (max-width: 900px) { .cd26-sesion { grid-template-columns: 1fr; gap: 18px; padding: 48px 0; } }
+.cd26-sesion-etiqueta { display: flex; flex-direction: column; gap: 6px; padding-top: 10px; }
+.cd26-sesion-cuerpo { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.cd26-h2 { font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1.2; letter-spacing: -0.01em; color: var(--tinta); margin: 0; }
+.cd26-especificacion { font-size: 18px; line-height: 1.5; color: var(--grafito); margin: 0 0 10px; }
+
+/* Reproductor — mismo diseño que VideoSesion.tsx de Framer */
+.cd26-video {
+  position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 4px; overflow: hidden;
+  background: var(--prof);
+  box-shadow: 0 18px 44px rgba(10, 42, 42, 0.18), 0 0 0 1px rgba(10, 42, 42, 0.10);
+}
+.cd26-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.cd26-video-boton { position: absolute; inset: 0; padding: 0; border: 0; cursor: pointer; background: transparent; }
+.cd26-video-portada {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.cd26-video-boton:hover .cd26-video-portada { transform: scale(1.04); }
+.cd26-video-velo {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(6,28,29,0.10) 0%, rgba(6,28,29,0.12) 60%, rgba(6,28,29,0.35) 100%);
+}
+.cd26-video-fondo-vivo { position: absolute; inset: 0; background: radial-gradient(50% 50% at 72% 34%, #0E3433 0%, #0A2A2A 52%, #071F20 100%); }
+.cd26-pildora {
+  position: absolute; left: 24px; bottom: 24px; display: flex; align-items: center; gap: 12px;
+  padding: 6px 20px 6px 6px; border-radius: 999px; background: rgba(6, 28, 29, 0.58);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 0 0 1px rgba(230, 238, 235, 0.14);
+}
+.cd26-play {
+  width: 52px; height: 52px; border-radius: 50%; background: var(--apertura);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.cd26-video-boton:hover .cd26-play { transform: scale(1.08); }
+.cd26-pildora-texto {
+  font-family: var(--mono); font-weight: 500; font-size: 11px; letter-spacing: 0.13em;
+  text-transform: uppercase; white-space: nowrap; color: var(--sobre-prof);
+}
+.cd26-punto-vivo { width: 8px; height: 8px; border-radius: 50%; background: #4DBEB1; animation: cd26-pulso 1.6s ease-in-out infinite; }
+@keyframes cd26-pulso { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+@media (max-width: 520px) {
+  .cd26-pildora { left: 12px; bottom: 12px; padding: 0; background: transparent; box-shadow: none; backdrop-filter: none; }
+  .cd26-pildora-texto { display: none; }
+  .cd26-play { width: 44px; height: 44px; }
+}
+
+/* Sesión sin video todavía */
+.cd26-pendiente {
+  box-sizing: border-box; width: 100%; min-height: 120px; border: 1px solid var(--filete); border-radius: 4px;
+  display: flex; align-items: flex-end; padding: 20px 24px;
+}
+
+.cd26-partes { display: flex; gap: 18px; flex-wrap: wrap; }
+.cd26-parte { background: none; border: 0; padding: 0 0 4px; cursor: pointer; border-bottom: 1px solid transparent; }
+.cd26-parte[aria-current='true'] { color: var(--tinta); border-bottom-color: var(--tinta); }
+
+.cd26-aviso { padding: 64px 0; display: flex; flex-direction: column; gap: 14px; }
+.cd26-pie { display: flex; justify-content: space-between; gap: 24px; padding: 28px 0 40px; }

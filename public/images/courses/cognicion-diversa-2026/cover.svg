@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#E7EBEA"/>
+  <g transform="translate(740 90) scale(2)" fill="none" stroke="#16201F">
+    <line x1="20" y1="120" x2="220" y2="120" stroke-width="1.8" opacity=".5"/>
+    <path d="M 58 120 L 120 20 L 182 120 L 120 182 Z" stroke-width="6"/>
+    <circle cx="120" cy="120" r="4.5" fill="#16201F" stroke="none"/>
+  </g>
+  <text x="80" y="140" font-family="IBM Plex Mono, monospace" font-size="22" letter-spacing="3" fill="#525D5B">SEMINARIO · 3–6 DICIEMBRE 2026</text>
+  <text x="80" y="300" font-family="IBM Plex Serif, Georgia, serif" font-size="88" fill="#16201F">Cognición</text>
+  <text x="80" y="400" font-family="IBM Plex Serif, Georgia, serif" font-size="88" fill="#16201F">Diversa</text>
+  <text x="80" y="470" font-family="IBM Plex Serif, Georgia, serif" font-style="italic" font-size="36" fill="#38443F">y Sistemas Predictivos</text>
+</svg>

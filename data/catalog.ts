@@ -8,7 +8,7 @@ export type CourseEstado = 'nuevo' | 'en-curso' | 'proximamente' | 'grabacion';
 // Fuera del catálogo desde el 2026-12-01: El Reset Hormonal (104), Set Point (102)
 // y Nutrición con Aminoácidos (101). Sus videos se borraron de Cloudflare Stream
 // para hacer espacio a Cognición Diversa 2026; los cursos ya habían terminado.
-export const ACTIVE_COURSE_IDS = [110, 106, 109, 107, 108, 103, 105];
+export const ACTIVE_COURSE_IDS = [112, 110, 106, 109, 107, 108, 103, 105];
 
 // Llave del tablero 3D, no un curso. Se administra con la misma maquinaria de
 // inscripción, pero separada del 110: el tablero y los videos del taller se
@@ -31,6 +31,8 @@ export function tieneAccesoAlTablero(esAdmin: boolean, cursos: string[] | undefi
 }
 
 export const COURSE_META: Record<number, { estado: CourseEstado; landingPath?: string }> = {
+  // Sin landingPath: la página pública vive en Framer; aquí solo está la vista de sesiones.
+  112: { estado: 'en-curso' },
   110: { estado: 'grabacion', landingPath: '/cuatro-caminos' },
   106: { estado: 'en-curso', landingPath: '/regulacion-bioelectrica' },
   109: { estado: 'grabacion', landingPath: '/crania' },

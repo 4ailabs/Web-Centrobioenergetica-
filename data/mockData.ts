@@ -33,6 +33,20 @@ export interface SearchResults {
 export const MOCK_DATA = {
   courses: [
     {
+      // Cognición Diversa y Sistemas Predictivos 2026 (3 al 6 de diciembre).
+      // Sin módulos a propósito: las sesiones y sus grabaciones las arma
+      // components/seminario/CognicionDiversa2026.tsx desde la entrada en
+      // directo de Cloudflare (data/cognicionDiversa2026.ts).
+      id: 112,
+      title: 'Cognición Diversa y Sistemas Predictivos 2026',
+      description: 'Seminario de cuatro jornadas: agencia y el marco TAME-quíntuple, la diabetes tipo 2 como problema modelo, predicción y reconsolidación, y el acto de quiebre. Las sesiones grabadas aparecen aquí al terminar cada una.',
+      author: 'Dr. Miguel Ojeda Rios',
+      price: 0,
+      lessons: 16,
+      level: 'Avanzado' as const,
+      imageUrl: '/images/courses/cognicion-diversa-2026/cover.svg',
+    },
+    {
       // No es un curso: es la llave del tablero 3D que vive en
       // caminos.institutocentrobioenergetica.com. Se concede y se retira desde
       // el mismo modal que cualquier curso, pero va aparte del 110 a propósito:
