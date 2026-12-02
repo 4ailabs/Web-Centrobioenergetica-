@@ -53,7 +53,6 @@ a.cd26-mono:hover { color: var(--tinta); }
 
 /* Cabecera */
 .cd26-cabecera { display: flex; justify-content: space-between; gap: 24px; padding: 28px 0; }
-@media (max-width: 720px) { .cd26-cabecera > :last-child { display: none; } }
 
 /* Índice de jornadas */
 .cd26-indice { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }

@@ -14,6 +14,9 @@ import './cognicion-diversa-2026.css';
 // llegan solas desde api/stream-token?lista=cd2026; cada una se reproduce con un
 // permiso firmado de api/stream-token, como el resto de los cursos.
 
+// Página pública del seminario en Framer; cada jornada vive en /jornada-N.
+const URL_PROGRAMA = 'https://www.institutocentrobioenergetica.com/cognicion-diversa-2026';
+
 interface Parte {
   uid: string;
   inicio: string;
@@ -194,7 +197,7 @@ const CognicionDiversa2026: React.FC<{ hasAccess: boolean; isAdmin: boolean }> =
       <div className="cd26-marco">
         <div className="cd26-cabecera">
           <Link to="/" className="cd26-mono">← Portal de alumnos</Link>
-          <span className="cd26-mono">Cognición Diversa y Sistemas Predictivos</span>
+          <a className="cd26-mono" href={URL_PROGRAMA} target="_blank" rel="noopener noreferrer">Programa completo ↗</a>
         </div>
 
         <nav className="cd26-indice" aria-label="Jornadas">
@@ -214,6 +217,9 @@ const CognicionDiversa2026: React.FC<{ hasAccess: boolean; isAdmin: boolean }> =
             <span className="cd26-mono">Jornada · {jornada.fechaLarga}</span>
             <h1 className="cd26-h1">{jornada.nombre}</h1>
             <p className="cd26-rotulo">{jornada.rotulo}</p>
+            <a className="cd26-mono" href={`${URL_PROGRAMA}/jornada-${jornada.n}`} target="_blank" rel="noopener noreferrer">
+              Programa de la jornada {jornada.n} ↗
+            </a>
           </div>
           <Cono estado={jornada.simbolo} size={200} />
         </header>
