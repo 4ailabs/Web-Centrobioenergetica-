@@ -143,3 +143,32 @@ a.cd26-mono:hover { color: var(--tinta); }
 
 .cd26-aviso { padding: 64px 0; display: flex; flex-direction: column; gap: 14px; }
 .cd26-pie { display: flex; justify-content: space-between; gap: 24px; padding: 28px 0 40px; }
+
+/* Tarjeta en la portada del portal */
+.cd26-tarjeta {
+  --papel: #E7EBEA; --tinta: #16201F; --tinta-2: #38443F; --grafito: #525D5B; --filete: #CBD2CF; --apertura: #1A8E80; --cierre: #975233;
+  --sans: 'IBM Plex Sans', system-ui, sans-serif; --serif: 'IBM Plex Serif', Georgia, serif; --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  display: flex; border-radius: 12px; overflow: hidden; background: var(--papel); border: 1px solid var(--filete); font-family: var(--sans);
+}
+.dark .cd26-tarjeta { --papel: #0E1114; --tinta: #E7EAE5; --tinta-2: #B4BCC2; --grafito: #858E96; --filete: #2B3238; --apertura: #4DBEB1; --cierre: #CD7A56; }
+.cd26-tarjeta-banda {
+  width: 40%; min-height: 220px; display: flex; align-items: flex-start; justify-content: flex-end; padding: 28px 12% 0 0; box-sizing: border-box; color: #E6EEEB;
+  background: radial-gradient(50% 50% at 72% 34%, #0E3433 0%, #0A2A2A 52%, #071F20 100%);
+}
+.cd26-tarjeta-banda .cd26-cono { color: #E6EEEB; }
+.cd26-tarjeta-cuerpo { flex: 1; padding: 24px 28px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+.cd26-tarjeta-titulo { font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1.15; color: var(--tinta); margin: 0; }
+.cd26-tarjeta-titulo em { display: block; font-size: 19px; color: var(--tinta-2); }
+.cd26-tarjeta-texto { font-size: 14px; line-height: 1.6; color: var(--tinta-2); margin: 0; }
+.cd26-tarjeta-acciones { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 6px; }
+.cd26-tarjeta-boton {
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border: 0; border-radius: 4px; cursor: pointer;
+  background: var(--tinta); color: var(--papel); font-family: var(--sans); font-size: 14px; font-weight: 500;
+}
+.cd26-tarjeta-boton:hover { opacity: 0.88; }
+.cd26-tarjeta-enlace { text-decoration: none; }
+.cd26-tarjeta-enlace:hover { color: var(--tinta); }
+@media (max-width: 640px) {
+  .cd26-tarjeta { flex-direction: column; }
+  .cd26-tarjeta-banda { width: 100%; min-height: 160px; }
+}
