@@ -5,7 +5,10 @@ import type { TonoBadge } from '../components/ui/Badge';
 // Antes estos ids vivían duplicados (y desincronizados) en Dashboard y AllCourses.
 export type CourseEstado = 'nuevo' | 'en-curso' | 'proximamente' | 'grabacion';
 
-export const ACTIVE_COURSE_IDS = [110, 106, 109, 104, 107, 108, 102, 101, 103, 105];
+// Fuera del catálogo desde el 2026-12-01: El Reset Hormonal (104), Set Point (102)
+// y Nutrición con Aminoácidos (101). Sus videos se borraron de Cloudflare Stream
+// para hacer espacio a Cognición Diversa 2026; los cursos ya habían terminado.
+export const ACTIVE_COURSE_IDS = [110, 106, 109, 107, 108, 103, 105];
 
 // Llave del tablero 3D, no un curso. Se administra con la misma maquinaria de
 // inscripción, pero separada del 110: el tablero y los videos del taller se
